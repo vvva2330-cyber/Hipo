@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Операция «Золотой час» — клинический квест по гиповолемическому шоку</title>
+<meta name="description" content="Интерактивная финальная практика по КР ФАР «Гиповолемический шок у взрослых» (2024): 6 клинических станций, классы кровопотери, шоковый индекс, damage control, транексамовая кислота, формула ожогового шока, 28 минут по пару, до 100 баллов.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Операция «Золотой час» — клинический квест по гиповолемическому шоку">
+<meta property="og:description" content="6 станций за 30 минут: классы кровопотери и шоковый индекс, damage control и пермиссивная гипотензия, транексамовая кислота, ожоговый шок по формуле 2 мл/кг/%, ЧМТ и тромбопрофилактика.">
+<meta name="theme-color" content="#1B7A6B">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B7A6B'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='25' fill='%23FFFFFF'%3ER57%3C/text%3E%3Ccircle cx='51' cy='14' r='5' fill='%23C05A2E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#1B7A6B; --teal-dark:#12594E; --teal-soft:#E4F2EF;
+  --terra:#C05A2E; --terra-soft:#F9EAE3;
+  --ink:#1E2A28; --ink-2:#54605E; --line:#E3E9E7;
+  --bg:#FFFFFF; --card:#FFFFFF; --ok:#1E7B44; --bad:#B3372B;
+  --radius:14px; --shadow:0 2px 10px rgba(30,42,40,.08),0 12px 32px rgba(30,42,40,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 "Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Montserrat","Manrope",ui-sans-serif,system-ui,sans-serif;line-height:1.2;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.brand{font-family:"Montserrat","Manrope",ui-sans-serif,system-ui,sans-serif;font-weight:800;font-size:15px;color:var(--teal-dark);letter-spacing:.02em;white-space:nowrap}
+.brand span{color:var(--terra)}
+.timer{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:800;font-size:17px;background:var(--teal-soft);color:var(--teal-dark);padding:6px 14px;border-radius:999px;min-width:86px;text-align:center}
+.timer.warn{background:var(--terra-soft);color:var(--terra)}
+.score-pill{font-weight:700;font-size:14px;color:var(--ink-2)}
+.score-pill b{color:var(--ink)}
+.progress{flex-basis:100%;height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--terra));border-radius:999px;transition:width .4s ease}
+.reminder{display:none;margin:10px auto 0;max-width:880px;background:var(--terra-soft);border:1px solid #EFC9B6;color:var(--terra);border-radius:var(--radius);padding:10px 16px;font-weight:600}
+.reminder.show{display:block}
+
+/* ===== Layout / cards ===== */
+main{padding:26px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+@media(max-width:560px){.card{padding:18px}}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-bottom:8px}
+h1{font-size:clamp(26px,5vw,38px);margin-bottom:12px}
+h2{font-size:clamp(21px,4vw,27px);margin-bottom:10px}
+.lead{color:var(--ink-2);font-size:16.5px;max-width:68ch}
+.case-box{margin:14px 0;background:#F6FAF9;border:1px solid #D4E6E2;border-left:4px solid var(--teal);border-radius:10px;padding:13px 16px;font-size:15px;color:var(--ink)}
+.case-box b{color:var(--teal-dark)}
+.station-meta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}
+.tag{font-size:13px;font-weight:700;background:var(--teal-soft);color:var(--teal-dark);border-radius:999px;padding:4px 12px}
+.tag.terra{background:var(--terra-soft);color:var(--terra)}
+.rule-list{margin:14px 0 0;padding-left:0;list-style:none}
+.rule-list li{padding:8px 0 8px 30px;position:relative;border-bottom:1px dashed var(--line)}
+.rule-list li:last-child{border-bottom:0}
+.rule-list li::before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.rule-list li b{color:var(--teal-dark)}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 26px;border-radius:12px;border:0;font-weight:800;font-size:16px;background:var(--teal);color:#fff;transition:transform .12s ease,background .12s ease}
+.btn:hover{background:var(--teal-dark)}
+.btn:active{transform:scale(.98)}
+.btn.terra{background:var(--terra)}
+.btn.terra:hover{background:#A84B24}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:2px solid var(--teal)}
+.btn.ghost:hover{background:var(--teal-soft)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.small{min-height:40px;padding:8px 16px;font-size:14px;border-radius:10px}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.hint-btn{background:none;border:none;color:var(--terra);font-weight:700;font-size:14px;text-decoration:underline dotted;padding:8px 4px;min-height:44px}
+.hint-box{display:none;margin-top:12px;background:var(--terra-soft);border-left:4px solid var(--terra);border-radius:8px;padding:12px 16px;font-size:15px}
+.hint-box.show{display:block}
+
+/* ===== Inputs ===== */
+.field{margin:14px 0}
+.field label{display:block;font-weight:700;margin-bottom:6px}
+.field input[type=text],.field textarea,.field select{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--teal);outline:none}
+.field .note{font-size:13px;color:var(--ink-2);margin-top:4px}
+.field .err{color:var(--bad);font-weight:600}
+
+/* ===== Quiz / options ===== */
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;font-size:15.5px;min-height:52px;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--teal)}
+.opt .k{flex:0 0 28px;height:28px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.opt.correct{border-color:var(--ok);background:#EAF6EE}
+.opt.correct .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#FBEEEC}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default;opacity:.9}
+.feedback{display:none;margin-top:14px;border-radius:12px;padding:14px 18px;font-size:15px}
+.feedback.show{display:block}
+.feedback.ok{background:#EAF6EE;border:1px solid #BFE3CB;color:#14532D}
+.feedback.bad{background:#FBEEEC;border:1px solid #F0CFC9;color:#7A271A}
+.feedback.info{background:var(--teal-soft);border:1px solid #BFDED7;color:var(--teal-dark)}
+
+/* ===== Builder (S2) ===== */
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{background:#fff;border:2px solid var(--line);border-radius:10px;padding:9px 14px;font-size:14px;min-height:44px;text-align:left;transition:border-color .12s}
+.chip:hover{border-color:var(--teal)}
+.chip.used{opacity:.35;pointer-events:none}
+.assemble{min-height:120px;border:2px dashed var(--teal);border-radius:12px;padding:12px;background:var(--teal-soft)}
+.assemble .chip{display:block;width:100%;margin:6px 0;background:#fff}
+.assemble .empty{color:var(--ink-2);font-size:14px;padding:6px}
+.seq-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:12px;margin-right:8px}
+
+/* ===== Slots (S3) ===== */
+.frag{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:15px;min-height:52px}
+.frag:hover{border-color:var(--teal)}
+.frag .k{flex:0 0 26px;height:26px;border-radius:8px;background:var(--teal-soft);color:var(--teal-dark);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.frag.used{opacity:.35;pointer-events:none}
+.slots{margin:14px 0}
+.slot{display:flex;gap:10px;align-items:center;border:2px dashed var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;min-height:56px;cursor:pointer}
+.slot .lbl{flex:0 0 124px;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--terra)}
+.slot.filled{border-style:solid;border-color:var(--teal);background:var(--teal-soft)}
+.scheme{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;font-size:13px;font-weight:700}
+.scheme span{background:var(--terra-soft);color:var(--terra);border-radius:8px;padding:5px 10px}
+.scheme i{color:var(--ink-2);font-style:normal;align-self:center}
+
+/* ===== Cards grid (S4) ===== */
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0}
+.pick{border:2px solid var(--line);border-radius:12px;background:#fff;padding:14px;text-align:left;font-size:14.5px;min-height:84px;transition:border-color .12s,background .12s}
+.pick:hover{border-color:var(--teal)}
+.pick.sel{border-color:var(--teal);background:var(--teal-soft)}
+.pick.sel::after{content:"✓";float:right;font-weight:900;color:var(--teal)}
+.subhead{font-weight:800;margin:20px 0 6px;color:var(--teal-dark)}
+.sim{margin-top:14px;background:var(--teal-soft);border-radius:12px;padding:16px;display:none}
+.sim.show{display:block}
+
+/* ===== Chat (S5) ===== */
+.chat{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:14px 0}
+.chat-head{background:var(--teal);color:#fff;font-weight:700;padding:10px 16px;font-size:14px}
+.chat-body{padding:16px;max-height:360px;overflow-y:auto;background:#FAFCFB}
+.msg{max-width:86%;border-radius:14px;padding:10px 14px;margin:8px 0;font-size:15px}
+.msg.stu{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.me{background:var(--teal);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.msg.sys{background:var(--terra-soft);color:var(--terra);font-size:14px;font-weight:600;max-width:100%;text-align:center}
+.msg .who-tag{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--terra);margin-bottom:3px}
+
+/* ===== Final ===== */
+.total-big{font-family:"Montserrat","Manrope",sans-serif;font-size:clamp(40px,9vw,60px);font-weight:800;color:var(--teal-dark);line-height:1}
+.verdict{font-size:19px;font-weight:800;margin:10px 0}
+.badge{display:inline-block;background:linear-gradient(120deg,var(--teal),var(--terra));color:#fff;font-weight:800;border-radius:999px;padding:8px 20px;font-size:15px;margin:6px 0}
+table.res{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+table.res th,table.res td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.res th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+table.res td:last-child,table.res th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.advice{background:var(--terra-soft);border-left:4px solid var(--terra);border-radius:8px;padding:12px 16px;margin:10px 0;font-size:15px}
+.brief-box{background:var(--teal-soft);border-radius:12px;padding:16px;margin:14px 0}
+.brief-box p{margin:6px 0;font-size:15px}
+
+/* ===== Modal ===== */
+.modal{position:fixed;inset:0;background:rgba(20,30,28,.5);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
+.modal.open{display:flex}
+.modal-card{background:#fff;border-radius:16px;max-width:520px;width:100%;max-height:80vh;overflow-y:auto;padding:24px;box-shadow:var(--shadow)}
+.lb-row{display:flex;justify-content:space-between;gap:10px;padding:9px 4px;border-bottom:1px dashed var(--line);font-size:15px}
+.lb-row.you{background:var(--teal-soft);border-radius:8px;padding:9px 10px;font-weight:800}
+footer{padding:24px 0;color:var(--ink-2);font-size:13px;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:10px 18px;font-size:14px;display:none;z-index:200}
+.toast.show{display:block}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">ОПЕРАЦИЯ <span>«ЗОЛОТОЙ ЧАС»</span></div>
+    <div class="score-pill" id="scorePill" hidden>Баллы: <b id="scoreNow">0</b></div>
+    <div class="timer" id="timer" hidden>30:00</div>
+  </div>
+  <div class="wrap"><div class="progress" id="progressBar" hidden><i id="progressFill"></i></div></div>
+</header>
+<div class="reminder" id="reminder">⏳ Осталось 5 минут. Если застряли на станции — берите подсказку (−2) и двигайтесь дальше.</div>
+
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-card" id="modalBody"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<footer>Кафедра факультетской педиатрии и неонатологии · БашГМУ · КР ФАР «Гиповолемический шок у взрослых» (2024)</footer>
+
+<script>
+'use strict';
+/* ================= Данные (КР ФАР «Гиповолемический шок у взрослых», 2024) ================= */
+const SAVE_KEY='op_hypovolemic_shock_2024_v1';
+const TOTAL_TIME=30*60;
+
+const STATIONS={
+ 1:{name:'Кровь и объём',icon:'🩸',skill:'Классы кровопотери, шоковый индекс, ожоги',minutes:5,max:12,
+    hint:'Гиповолемический шок — снижение ОЦК, венозного возврата, сердечного выброса и доставки кислорода; МКБ-10 R57.1; 16–27% всех случаев шока, 30-дневная летальность 28,6%. Классы ACS: I менее 15% ОЦК, II 15–30%, III 31–40%, IV более 40%. Шоковый индекс = ЧСС / систолическое АД, норма 0,5–0,7, при острой массивной кровопотере 1 и более; неинформативен при β-блокаторах, аритмиях, кардиостимуляторе. Ожоговый шок: V = 2 мл × масса × площадь ожога, половина объёма — в первые 8 часов от момента травмы.'},
+ 2:{name:'Диагноз и дифдиагностика',icon:'🔬',skill:'Шоковый индекс, лактат, ловушки',minutes:5,max:15,
+    hint:'При продолжающемся кровотечении цель — пермиссивная гипотензия: систолическое АД 70–80 мм рт.ст. или среднее 50–60. Damage control — в первые 90 минут. Транексамовая кислота 1000 мг за 10 минут + 1000 мг за 8 часов, только в первые 3 часа. Ограничительная инфузия: около 1 л сбалансированных кристаллоидов в первый час. ШИ не работает при приёме β-блокаторов — смотрите на перфузию кожи, лактат и дефицит оснований.'},
+ 3:{name:'Каскад гиповолемии',icon:'🔗',skill:'От потери ОЦК до ПОН',minutes:4,max:15,
+    hint:'Снижение ОЦК и венозного возврата → падение преднагрузки и сердечного выброса при компенсаторной вазоконстрикции (при потере 10% ОЦК растёт диастолическое АД и падает пульсовое) → при потере 25–30% появляются гипотензия, тахикардия, олигурия и централизация кровообращения → анаэробный метаболизм и лактат-ацидоз → рефрактерный ацидоз, полиорганная недостаточность, смерть.'},
+ 4:{name:'Стартовая терапия',icon:'💉',skill:'Damage control, ТХА, инфузия',minutes:5,max:15,
+    hint:'Реанимационный контроль повреждений: хирургический гемостаз в первые 90 минут, нормоксия и нормокапния, пермиссивная гипотензия, ограничение кристаллоидов (1 л за первый час), ранняя транексамовая кислота, протокол массивной трансфузии, нормотермия, коррекция гипокальциемии менее 1 ммоль/л. Коллоиды при массивном кровотечении ограничивают, ЦВД изолированно не оценивают, катетер в лёгочную артерию рутинно не ставят.'},
+ 5:{name:'Дежурство: четыре вызова',icon:'🚑',skill:'Догоспитальный этап, ЧМТ, ожоги, тромбопрофилактика',minutes:5,max:18,
+    hint:'Травма без ЧМТ — САД 70–80 до гемостаза; при ЧМТ с Glasgow 8 и менее — среднее АД не ниже 80. Ожоги: 2 мл × 70 кг × 30% = 4200 мл в первые сутки, половина в первые 8 часов от травмы (Рингер, диурез 0,5–1 мл/кг/ч). Тромбопрофилактика — в течение 24 часов после окончательной остановки кровотечения; эластичный трикотаж и рутинный кава-фильтр не рекомендуются.'},
+ 6:{name:'Защита плана ведения',icon:'📋',skill:'Травма, ожоги, негеморрагические потери',minutes:4,max:15,
+    hint:'Травма — damage control, массивная трансфузия 1:1–2:1, ТХА, нормотермия, кальций. Ожоги — формула 2 мл/кг/% с отсчётом от момента травмы, Рингер, диурез 0,5–1 мл/кг/ч, на 2–3-и сутки половина и треть объёма. Негеморрагические потери — сбалансированные кристаллоиды по фазам ROSE плюс устранение причины.'}
+};
+
+const S1_QUESTIONS=[
+ {q:'Что такое гиповолемический шок и какие варианты выделяют?',
+  opts:[
+    'Это синоним любого шока с низким давлением, варианты не выделяют',
+    'Вид циркуляторного шока с первичным жизнеугрожающим снижением ОЦК, венозного возврата, сердечного выброса и доставки кислорода; в абсолютном большинстве случаев развивается при кровотечении, реже — при ожогах, кишечной непроходимости, диарее и других потерях жидкости; выделяют геморрагический и негеморрагический варианты',
+    'Состояние, при котором основной механизм — расширение сосудов и падение периферического сопротивления'
+  ],
+  correct:1,
+  fb:'Гиповолемический шок — вид циркуляторного шока с первичным жизнеугрожающим снижением ОЦК, венозного возврата, сердечного выброса и доставки кислорода. Чаще всего он развивается вследствие кровотечения (геморрагический шок), реже — при ожогах, острой кишечной непроходимости, диарее и прочих состояниях со значимой потерей жидкости. Понятия «травматический шок» и «болевой шок» отдельно не выделяют: в их основе лежит критическая гиповолемия.'},
+ {q:'Какое место занимает гиповолемический шок в структуре шоков и какова его летальность?',
+  opts:[
+    'Первое место среди всех шоков, 30-дневная летальность около 50%',
+    'Второе место после дистрибутивного шока: 16–27% всех случаев шока, 30-дневная летальность 28,6% — ниже, чем при септическом (38%) и кардиогенном (43,2%) шоке',
+    'Третье место после кардиогенного и обструктивного, летальность не превышает 5%'
+  ],
+  correct:1,
+  fb:'В структуре причин шока гиповолемический шок занимает второе место после дистрибутивного (в основном септического) и составляет 16–27% всех случаев шока. Тридцатидневная летальность при нём — 28,6%, что существенно ниже, чем при септическом (38%) и кардиогенном (43,2%) видах шока. МКБ-10: R57.1.'},
+ {q:'Как соотносятся класс кровопотери по ACS и клинические признаки?',
+  opts:[
+    'Класс I — потеря менее 15% ОЦК (АД и ЧСС не меняются), класс II — 15–30% (пульсовое АД снижается), класс III — 31–40% (снижаются АД и диурез, дефицит оснований 6–10 мэкв/л), класс IV — более 40% (гипотензия, анурия, дефицит оснований более 10 мэкв/л, протокол массивной трансфузии)',
+    'Класс I — потеря до 30% ОЦК, класс II — 30–50%, классы III и IV выделяют только при травме головы',
+    'Классы различаются только по уровню гемоглобина, клинические признаки не учитываются'
+  ],
+  correct:0,
+  fb:'Классификация тяжести геморрагического шока (American College of Surgeons Committee on Trauma): класс I — менее 15% ОЦК, класс II — 15–30% (растёт ЧСС, снижается пульсовое АД), класс III — 31–40% (снижаются АД и диурез, дефицит оснований 6–10 мэкв/л, нужны препараты крови), класс IV — более 40% (гипотензия, анурия, дефицит оснований более 10 мэкв/л, протокол массивной трансфузии). Потребность в препаратах крови появляется со II–III класса.'},
+ {q:'Как рассчитывается шоковый индекс и когда он неинформативен?',
+  opts:[
+    'ШИ = систолическое АД / ЧСС; норма 1,0–1,2; неинформативен только у детей',
+    'ШИ = ЧСС / систолическое АД; норма у взрослых 0,5–0,7, при острой массивной кровопотере — 1 и более; расчёт неинформативен при приёме β-блокаторов, аритмиях, нарушениях проводимости, наличии кардиостимулятора',
+    'ШИ = пульсовое АД / ЧСС; норма 0,2–0,3; ограничений нет'
+  ],
+  correct:1,
+  fb:'Шоковый индекс (индекс Альговера) = ЧСС / систолическое АД. Нормальные значения у взрослых — 0,5–0,7, при острой массивной кровопотере ШИ составляет 1 и более; значения 0,9 и выше расценивают как маркер значимой кровопотери. Расчёт неинформативен в условиях, изменяющих нормальную физиологическую реакцию ЧСС на гиповолемию: приём β-блокаторов, аритмии, нарушения проводимости, кардиостимулятор.'},
+ {q:'Как рассчитывается объём инфузии при ожоговом шоке в первые сутки?',
+  opts:[
+    'V = 4 мл × масса тела (кг) × площадь ожога (%), весь объём вводится равномерно за 24 часа',
+    'V = 2 мл × масса тела (кг) × общая площадь ожога (% поверхности тела); половину суточного объёма вводят в первые 8 часов, отсчитываемые от момента травмы; эритема не учитывается, при площади более 50% расчёт ведут на 50%',
+    'Объём рассчитывается только по массе тела — 30 мл/кг независимо от площади ожога'
+  ],
+  correct:1,
+  fb:'При ожоговом шоке объём инфузии в первые сутки: V (мл) = 2 мл × масса тела (кг) × общая площадь ожога (% поверхности тела). При расчёте площади эритема не учитывается; при ожогах более 50% поверхности расчёт ведётся на 50%. Половину суточного объёма вводят в первые 8 часов, причём отсчёт идёт от момента травмы, а не от поступления в стационар, вторую половину — в оставшиеся 16 часов. У пациентов старше 50 лет объём уменьшают из-за опасности перегрузки малого круга; при ингаляционной травме и электроожогах — увеличивают.'},
+ {q:'Какие методы оценки волемии и гемодинамики не рекомендуются при гиповолемическом шоке?',
+  opts:[
+    'Мониторинг АД, ЧСС, ЧДД, SpO2 и темпа диуреза',
+    'Оценка концентрации лактата и дефицита оснований артериальной крови',
+    'Изолированная оценка ЦВД для выявления гиповолемии и прогноза ответа на инфузию, рутинная катетеризация лёгочной артерии и тест с нагрузкой жидкостью как единственный критерий необходимости инфузии'
+  ],
+  correct:2,
+  fb:'Мониторинг АД, ЧСС, ЭКГ, ЧДД, SpO2 и темпа диуреза обязателен, а оценка лактата и дефицита оснований — базовый лабораторный контроль дизоксии. В то же время изолированно оценивать ЦВД для выявления гиповолемии и ответа на нагрузку не рекомендуется (УУР B), рутинная катетеризация лёгочной артерии не улучшает исход (УУР A), а тест с нагрузкой жидкостью не годится как единственный критерий: на объём реагирует лишь около половины пациентов.'}
+];
+
+const S2_BANK=[
+ {id:'b1',t:'Гиповолемический (геморрагический) шок, класс III–IV (МКБ-10: R57.1): кровопотеря более 31–40% ОЦК',good:1},
+ {id:'b2',t:'шоковый индекс 130 / 80 = 1,6 — значимая кровопотеря (при острой массивной кровопотере ШИ 1 и более), а лактат 5,4 ммоль/л и дефицит оснований −8 мэкв/л подтверждают дизоксию и нарушение тканевой перфузии',good:1},
+ {id:'b3',t:'на догоспитальном этапе — пермиссивная гипотензия с целевым систолическим АД 70–80 мм рт.ст. или средним АД 50–60 мм рт.ст. до остановки кровотечения',good:1},
+ {id:'b4',t:'в стационаре — хирургический контроль повреждений в первые 90 минут, транексамовая кислота 1000 мг за 10 минут и 1000 мг за 8 часов в первые 3 часа, ограничительная инфузия около 1 л кристаллоидов за первый час',good:1},
+ {id:'x1',t:'Шоковый индекс не имеет значения, ориентироваться только на уровень гемоглобина при поступлении',good:0},
+ {id:'x2',t:'Немедленно поднять систолическое АД до 120 мм рт.ст. инфузией 3–4 л кристаллоидов до достижения гемостаза',good:0},
+ {id:'x3',t:'Ввести гидроксиэтилкрахмал 6% для быстрого восполнения объёма',good:0},
+ {id:'x4',t:'Ориентироваться на ЦВД с целью 12–15 мм рт.ст.',good:0},
+ {id:'x5',t:'Ввести транексамовую кислоту только после получения результатов тромбоэластографии',good:0},
+ {id:'x6',t:'Выполнить катетеризацию лёгочной артерии для выбора объёма инфузии',good:0}
+];
+const S2_ORDER=['b1','b2','b3','b4'];
+const S2_DIFF=[
+ {id:'beta',t:'Шоковый индекс ненадёжен при приёме β-блокаторов: расчёт неинформативен при изменениях физиологической реакции ЧСС на гиповолемию, поэтому ориентируются на перфузию кожи, лактат, дефицит оснований и динамику — шок вероятен, несмотря на «нормальные» ЧСС и индекс',ok:1},
+ {id:'no',t:'Шоковый индекс 0,62 в пределах нормы, значит кровопотеря исключена — можно наблюдать амбулаторно',ok:0},
+ {id:'cardio',t:'Брадикардия указывает на кардиогенный шок, а гиповолемия в этой ситуации маловероятна',ok:0}
+];
+
+const S3_FRAGS=[
+ {id:'f1',t:'Снижение ОЦК (кровотечение, ожоги, потери жидкости) и венозного возврата — первичное звено гиповолемического шока.'},
+ {id:'f2',t:'Падение преднагрузки снижает сердечный выброс; компенсаторно растёт симпатический тонус — тахикардия, усиление сократимости, периферическая вазоконстрикция (уже при потере 10% ОЦК растёт диастолическое АД и падает пульсовое).'},
+ {id:'f3',t:'При потере 25–30% эффективного объёма появляются гипотензия, тахикардия и олигурия, а кровоток централизуется: кровь отводится от ряда органов в пользу сердца и мозга.'},
+ {id:'f4',t:'Доставка кислорода перестаёт покрывать потребность, клетки переходят на анаэробный метаболизм — развивается лактат-ацидоз, а ишемия тканей распространяется.'},
+ {id:'f5',t:'Без коррекции нарастают рефрактерный ацидоз и падение сердечного выброса, что ведёт к полиорганной недостаточности и смерти.'}
+];
+const S3_ORDER=['f1','f2','f3','f4','f5'];
+const S3_LABELS=['ОЦК','Компенсация','Централизация','Дизоксия','ПОН'];
+
+const S4_STEPS=[
+ {id:'w1',t:'Хирургический контроль повреждений в первые 90 минут при продолжающемся кровотечении и коагулопатии с поддержанием пермиссивной гипотензии (систолическое АД 70–80 мм рт.ст.) до остановки кровотечения',ok:1},
+ {id:'w2',t:'Как можно раньше ввести транексамовую кислоту: 1000 мг в течение 10 минут, затем 1000 мг внутривенно в течение 8 часов — в первые 3 часа после травмы, не дожидаясь результатов тромбоэластографии',ok:1},
+ {id:'w3',t:'Ограничительная инфузионная стратегия: около 1 л сбалансированных кристаллоидов в первый час (до 1,5 л за 90 минут), отказ от коллоидов, поддержание нормотермии и коррекция гипокальциемии при ионизированном кальции менее 1 ммоль/л',ok:1},
+ {id:'l1',t:'Ввести 3–4 л кристаллоидов на догоспитальном этапе, чтобы поднять систолическое АД выше 90 мм рт.ст.',ok:0},
+ {id:'l2',t:'Начать с гидроксиэтилкрахмала 6% — он быстрее восстанавливает объём',ok:0},
+ {id:'l3',t:'Считать целью инфузии ЦВД 12–15 мм рт.ст.',ok:0},
+ {id:'l4',t:'Установить катетер в лёгочную артерию для выбора объёма инфузии',ok:0},
+ {id:'l5',t:'Ввести транексамовую кислоту только после получения результатов тромбоэластографии',ok:0}
+];
+const S4_CONTROLS=[
+ {id:'c1',t:'При нестабильности и подозрении на массивную кровопотерю инициировать протокол массивной трансфузии (шкала ABC 2 и более балла, кровопотеря более 40% ОЦК, шоковый индекс 0,9 и более, активное кровотечение, требующее операции или эмболизации) с соотношением эритроцитарная взвесь : СЗП 1:1 или 2:1 под контролем стандартных тестов коагуляции и/или тромбоэластографии',ok:1},
+ {id:'c2',t:'Дождаться полной коагулограммы и только затем начинать трансфузию, а при недоступности крови продолжать введение кристаллоидов до 5–6 л',ok:0}
+];
+
+const S5_ROUNDS=[
+ {who:'Догоспитальный этап · Мужчина 34 лет',
+  stu:'ДТП, удар в живот. Кожные покровы бледные, симптом белого пятна 4 секунды, АД 80/50 мм рт.ст., ЧСС 128 в минуту, ЧДД 26, Glasgow 14, живот напряжён и болезнен. До стационара 25 минут. Что делаете?',
+  opts:[
+   {t:'Струйно ввести 3 л кристаллоидов и добиться систолического АД 120/80 мм рт.ст. до госпитализации.',score:0,fail:1,
+    failMsg:'Опасный тупик! Агрессивная инфузия до остановки кровотечения усиливает дилюционную коагулопатию, способствует абдоминальному компартмент-синдрому и полиорганной недостаточности, повышая летальность. Пока источник кровотечения не контролирован, цель — пермиссивная гипотензия: систолическое АД 70–80 мм рт.ст.'},
+   {t:'Обеспечить венозный доступ, начать ограничительную инфузию (около 1 л сбалансированных кристаллоидов), удерживать пермиссивную гипотензию с систолическим АД 70–80 мм рт.ст., ввести транексамовую кислоту по схеме и срочно доставить в стационар, где развёрнута операционная.',score:5},
+   {t:'Ввести норэпинефрин и дождаться стабилизации давления на месте, отложив транспортировку.',score:2}
+  ]},
+ {who:'Приёмное отделение · Мужчина 46 лет, тяжёлая ЧМТ',
+  stu:'Падение с высоты, кровотечение из скальпа остановлено. Glasgow 7 баллов, АД 95/60 мм рт.ст. (среднее около 72), ЧСС 110 в минуту, зрачки одинаковые. Что является целью гемодинамики?',
+  opts:[
+   {t:'Придерживаться пермиссивной гипотензии 70–80 мм рт.ст., как при обычной травме без повреждения головного мозга.',score:0,fail:1,
+    failMsg:'Опасный тупик! При тяжёлой черепно-мозговой травме (Glasgow 8 баллов и менее) ограничительная стратегия противопоказана: повреждённой нервной ткани критически важно перфузионное давление, поэтому среднее АД поддерживают не ниже 80 мм рт.ст.'},
+   {t:'Ограничить инфузию до минимума, чтобы избежать отёка головного мозга.',score:2},
+   {t:'Поддерживать среднее АД не ниже 80 мм рт.ст., обеспечить нормоксию и нормокапнию, интубацию трахеи при Glasgow 8 и менее, нормотермию и коррекцию гипокальциемии, не допуская гипероксии и гипервентиляции.',score:4}
+  ]},
+ {who:'Ожоговый центр · Мужчина 70 кг',
+  stu:'Ожоги пламенем 30% поверхности тела (эритема не в счёт), доставлен через 2 часа после травмы. АД 100/60 мм рт.ст., ЧСС 118 в минуту, диурез 20 мл/ч, выраженная жажда. Как рассчитать инфузию?',
+  opts:[
+   {t:'По формуле 4 мл × 70 кг × 30% и ввести половину объёма за первые 8 часов, отсчитывая время от поступления в стационар.',score:0,fail:1,
+    failMsg:'Опасный тупик! При ожоговом шоке используется формула 2 мл × масса тела × площадь ожога, а не 4 мл/кг/%, и отсчёт первых 8 часов ведётся от момента травмы, а не от поступления. Иначе объём будет завышен, а темп введения — неправильным.'},
+   {t:'По формуле 2 мл × 70 кг × 30% = 4200 мл на первые сутки: половину (2100 мл) ввести в первые 8 часов, отсчитываемые от момента травмы (осталось около 6 часов), вторую половину — в оставшиеся 16 часов; инфузия раствором Рингера, ориентир адекватности — диурез 0,5–1 мл/кг в час.',score:5},
+   {t:'Ввести 4200 мл равномерно в течение 24 часов, ориентируясь на уровень гематокрита.',score:2}
+  ]},
+ {who:'Хирургическое отделение · Мужчина 29 лет',
+  stu:'6 часов после операции по поводу разрыва селезёнки, кровотечение окончательно остановлено, повреждений головного и спинного мозга нет, пациент стабилен. Как проводить профилактику венозных тромбоэмболий?',
+  opts:[
+   {t:'Назначить эластичный трикотаж и установить кава-фильтр для профилактики тромбоэмболии лёгочной артерии.',score:0,fail:1,
+    failMsg:'Опасный тупик! Эластический трикотаж и рутинная установка кава-фильтра при геморрагическом шоке не рекомендуются: доказательств дополнительных преимуществ нет, а риски, связанные с фильтром, сохраняются.'},
+   {t:'Ограничиться механической компрессией, фармакологическую профилактику не начинать.',score:2},
+   {t:'Начать фармакологическую тромбопрофилактику в течение 24 часов после окончательной остановки кровотечения при отсутствии повреждений головного и спинного мозга, а механическую профилактику в виде прерывистой пневматической компрессии — как можно раньше.',score:4}
+  ]}
+];
+
+const S6_CASES=[
+ {id:'case_trauma',t:'Мужчина 34 лет, политравма с геморрагическим шоком; источник кровотечения остановлен операцией, пациент в отделении реанимации',needTx:'trauma_tx',needCtrl:'k_trauma'},
+ {id:'case_burn',t:'Мужчина 70 кг, ожоги 30% поверхности тела, 2 часа после травмы, ожоговый шок',needTx:'burn_tx',needCtrl:'k_burn'},
+ {id:'case_nonhem',t:'Женщина 62 лет, острая кишечная непроходимость с многократной рвотой: гиповолемия без кровотечения',needTx:'nonhem_tx',needCtrl:'k_nonhem'}
+];
+const S6_TXS=[
+ {id:'trauma_tx',t:'Стратегия реанимационного контроля повреждений: хирургический гемостаз, протокол массивной трансфузии с соотношением эритроцитарная взвесь : СЗП 1:1–2:1, транексамовая кислота 1000 мг + 1000 мг за 8 часов в первые 3 часа, нормотермия, коррекция гипокальциемии, нормоксия и нормокапния'},
+ {id:'burn_tx',t:'Инфузия по формуле 2 мл × масса тела × площадь ожога в первые сутки: половина объёма в первые 8 часов от момента травмы, вторая половина — в оставшиеся 16 часов; раствор Рингера, обезболивание и седация по показаниям, нормотермия; при неэффективности через 8–12 часов — 5–10% раствор альбумина'},
+ {id:'nonhem_tx',t:'Возмещение потерь изотоническими сбалансированными кристаллоидами по фазовому подходу ROSE с одновременным устранением причины потерь; при гипотонии, не отвечающей на инфузию, — инфузия норэпинефрина'},
+ {id:'wrong_tx',t:'Начать с гидроксиэтилкрахмала и ориентироваться на ЦВД 12–15 мм рт.ст. как цель терапии'}
+];
+const S6_CTRL=[
+ {id:'k_trauma',t:'Контроль лактата и дефицита оснований, гемоглобина и гематокрита в динамике, коагулограммы или тромбоэластографии, темпа диуреза и температуры тела; тромбопрофилактика в течение 24 часов после окончательной остановки кровотечения'},
+ {id:'k_burn',t:'Ориентиры адекватности инфузии: диурез 0,5–1 мл/кг в час, систолическое АД выше 100 мм рт.ст., ЧСС менее 120 в минуту, гематокрит до 45%, натрий 135–150 ммоль/л; на 2-е и 3-и сутки — половина и треть расчётного объёма'},
+ {id:'k_nonhem',t:'Темп диуреза не менее 0,5 мл/кг в час, динамика лактата, электролитов и гидробаланса, контроль массы тела; переход от фазы спасения к оптимизации и стабилизации с минимальной поддерживающей инфузией'},
+ {id:'k_wrong',t:'Ориентироваться только на ЦВД и добиваться максимального темпа диуреза'}
+];
+
+const VERB_SUFFIXES=['ть','тся','ться','ю','ешь','ет','ем','ете','ут','ют','ишь','ит','им','ите','ат','ят','гу','жу','чу','шь','ла','ло','ли','л','те'];
+const VERBS=['наносите','используйте','ведите','вызывайте','приходите','контролируйте','следите','давайте','принимайте','купайте','увлажняйте','избегайте','продолжайте','соблюдайте','обратитесь','покажите','сообщите','отмечайте','привейте','исключите','проверьте','смазывайте'];
+
+/* ================= Утилиты ================= */
+const $=s=>document.querySelector(s);
+const app=$('#app');
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fmtTime(s){s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)}
+function track(ev,data){if(Array.isArray(window.dataLayer))window.dataLayer.push(Object.assign({event:ev},data||{}))}
+function hasVerb(text){
+  const low=text.toLowerCase();
+  for(const v of VERBS)if(low.includes(v))return true;
+  const words=low.replace(/[^a-zа-яё\s-]/gi,' ').split(/\s+/).filter(Boolean);
+  return words.some(w=>VERB_SUFFIXES.some(sfx=>w.length>sfx.length+1&&w.endsWith(sfx)));
+}
+
+/* ================= Состояние и таймер ================= */
+let G=null;
+let tickH=null;
+
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(G))}catch(e){}}
+function loadSave(){try{const r=localStorage.getItem(SAVE_KEY);return r?JSON.parse(r):null}catch(e){return null}}
+function clearSave(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}}
+
+function newGame(name){
+  G={name:name,screen:'start_done',stationIdx:0,scores:{},data:{},startTs:Date.now(),remaining:TOTAL_TIME,hintsUsed:{},bonus:0,penalty:0,done:false,reminded:false};
+  save();track('quest_start',{name:name,topic:'hypovolemic_shock_2024'});startTick();renderStation(0);
+}
+function startTick(){
+  stopTick();
+  tickH=setInterval(()=>{
+    if(!G||G.done)return;
+    G.remaining--;
+    const t=$('#timer');
+    t.textContent=fmtTime(G.remaining);
+    t.classList.toggle('warn',G.remaining<=300);
+    if(G.remaining===300&&!G.reminded){G.reminded=true;$('#reminder').classList.add('show');save()}
+    if(G.remaining<=0){$('#reminder').classList.remove('show');finishGame(true)}
+  },1000);
+}
+function stopTick(){if(tickH){clearInterval(tickH);tickH=null}}
+
+function totalScore(){let s=G.bonus-G.penalty;for(const k in G.scores)s+=G.scores[k];return Math.min(100,Math.max(0,s))}
+function updateHud(){
+  const inGame=G&&!G.done&&G.screen!=='start';
+  $('#timer').hidden=!inGame;
+  $('#scorePill').hidden=!inGame;
+  $('#progressBar').hidden=!inGame;
+  if(inGame){
+    $('#scoreNow').textContent=totalScore();
+    $('#timer').textContent=fmtTime(G.remaining);
+    $('#timer').classList.toggle('warn',G.remaining<=300);
+    const done=Object.keys(G.scores).length;
+    $('#progressFill').style.width=(done/6*100)+'%';
+  }
+}
+
+/* ================= Каркас станции ================= */
+function stationShell(idx,inner){
+  const st=STATIONS[idx+1];
+  const hintUsed=G.hintsUsed[idx];
+  return `<div class="card">
+    <div class="eyebrow">Станция ${idx+1} из 6 · ${st.icon} ${st.skill}</div>
+    <h2>${st.name}</h2>
+    <div class="station-meta">
+      <span class="tag">⏱ до ${st.minutes} мин</span>
+      <span class="tag terra">макс. ${st.max} баллов</span>
+    </div>
+    ${inner}
+    <div class="btn-row">
+      <button class="hint-btn" id="hintBtn" ${hintUsed?'disabled':''}>💡 Подсказка (−2 балла)${hintUsed?' · использована':''}</button>
+    </div>
+    <div class="hint-box ${hintUsed?'show':''}" id="hintBox">${st.hint}</div>
+  </div>`;
+}
+function bindHint(idx){
+  $('#hintBtn').addEventListener('click',()=>{
+    if(G.hintsUsed[idx])return;
+    G.hintsUsed[idx]=1;G.penalty+=2;
+    $('#hintBox').classList.add('show');$('#hintBtn').disabled=true;
+    $('#hintBtn').textContent='💡 Подсказка использована (−2)';save();updateHud();
+  });
+}
+function completeStation(idx,score,dataKey,dataVal){
+  G.scores[idx]=Math.min(STATIONS[idx+1].max,Math.max(0,score));
+  if(dataKey)G.data[dataKey]=dataVal;
+  save();updateHud();
+}
+function showInterim(idx,bodyText,btnLabel){
+  app.innerHTML=`<div class="card">
+    <div class="eyebrow">Станция ${idx+1} пройдена</div>
+    <h2>${STATIONS[idx+1].icon} ${STATIONS[idx+1].name}</h2>
+    <div class="feedback info show" style="display:block">${bodyText}</div>
+    <div class="btn-row"><button class="btn" id="nextBtn">${btnLabel}</button></div>
+  </div>`;
+  $('#nextBtn').addEventListener('click',()=>{
+    if(idx+1<6)renderStation(idx+1);else finishGame(false);
+  });
+}
+function speedBonus(idx,usedSec){
+  const par=STATIONS[idx+1].minutes*60;
+  let b=0;
+  if(usedSec<=par*0.6)b=3;else if(usedSec<=par)b=2;else if(usedSec<=par*1.3)b=1;
+  if(b>0)G.bonus+=b;
+  return b;
+}
+
+/* ================= Стартовый экран ================= */
+function renderStart(){
+  G=null;updateHud();stopTick();
+  $('#timer').hidden=true;$('#scorePill').hidden=true;$('#progressBar').hidden=true;
+  $('#reminder').classList.remove('show');
+  const old=loadSave();
+  app.innerHTML=`<div class="card">
+    <div class="eyebrow">Финальная практика · КР ФАР «Гиповолемический шок у взрослых» (2024)</div>
+    <h1>Операция <span style="color:var(--terra)">«Золотой час»</span></h1>
+    <p class="lead">Смена в приёмном отделении и операционной. У вас есть <b>30 минут</b> и шесть клинических станций: от классов кровопотери и шокового индекса до каскада от потери ОЦК до полиорганной недостаточности, damage control и пермиссивной гипотензии, транексамовой кислоты и формулы ожогового шока. Наберите <b>70+ баллов</b> — и получите допуск к ведению пациентов с гиповолемическим шоком.</p>
+    <ul class="rule-list">
+      <li><b>6 станций</b> — классы кровопотери и шоковый индекс, диагноз и дифдиагностика с ловушками β-блокаторов, каскад гиповолемии, стартовая терапия, дежурство по четырём вызовам и защита плана ведения.</li>
+      <li><b>Максимум 100 баллов.</b> Вердикт «Допуск к ведению подтверждён» — от 70 баллов.</li>
+      <li><b>Подсказка</b> на станции стоит −2 балла, не больше одной на станцию.</li>
+      <li><b>Бонус за скорость</b> — до +3 баллов за быстро пройденную станцию.</li>
+      <li>Таймер <b>не остановить</b>: на 25-й минуте напомним, на 30-й — принудительный финал.</li>
+      <li>Весь контент — по КР ФАР «Гиповолемический шок у взрослых» (2024).</li>
+    </ul>
+    <div class="field" style="margin-top:20px">
+      <label for="pname">Ваши ФИО или позывной (группа)</label>
+      <input type="text" id="pname" maxlength="36" placeholder="например, Иванова_П502" autocomplete="off">
+      <div class="note">Попадёт в локальный лидерборд этого браузера и итоговую строку для преподавателя.</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="goBtn">Начать смену</button>
+      ${old&&!old.done?'<button class="btn ghost" id="resumeBtn">Продолжить сохранённую игру</button>':''}
+    </div>
+  </div>`;
+  const go=()=>{
+    const name=($('#pname').value||'').trim()||'Педиатр';
+    clearSave();newGame(name);
+  };
+  $('#goBtn').addEventListener('click',go);
+  $('#pname').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+  const rb=$('#resumeBtn');
+  if(rb)rb.addEventListener('click',()=>{
+    G=old;startTick();updateHud();
+    if(G.remaining<=300)$('#reminder').classList.add('show');
+    const done=Object.keys(G.scores).length;
+    if(G.stationIdx<6&&done<6)renderStation(G.stationIdx);else finishGame(false);
+  });
+}
+
+/* ================= Станция 1: Кровь и объём ================= */
+function renderS1(){
+  const idx=0;G.stationIdx=idx;save();
+  let qi=0,score=0,answered=false;const t0=Date.now();
+  function draw(){
+    const q=S1_QUESTIONS[qi];
+    const opts=q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${'АБВ'[i]}</span><span>${esc(o)}</span></button>`).join('');
+    app.innerHTML=stationShell(idx,`
+      <p class="lead">Быстрая проверка базы по КР ФАР «Гиповолемический шок у взрослых» (2024). Шесть вопросов — после каждого сразу разбор.</p>
+      <div class="station-meta"><span class="tag">Вопрос ${qi+1} из ${S1_QUESTIONS.length}</span><span class="tag terra">2 балла за верный</span></div>
+      <h3 style="margin-top:6px">${esc(q.q)}</h3>
+      <div id="opts">${opts}</div>
+      <div class="feedback" id="fb"></div>
+      <div class="btn-row"><button class="btn" id="nextQ" hidden>${qi<S1_QUESTIONS.length-1?'Следующий вопрос':'Завершить станцию'}</button></div>`);
+    bindHint(idx);
+    $('#opts').querySelectorAll('.opt').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(answered)return;answered=true;
+        const i=+btn.dataset.i,ok=i===q.correct;
+        if(ok)score+=2;
+        $('#opts').querySelectorAll('.opt').forEach(b=>{
+          b.disabled=true;
+          if(+b.dataset.i===q.correct)b.classList.add('correct');
+          else if(b===btn)b.classList.add('wrong');
+        });
+        const fb=$('#fb');fb.className='feedback show '+(ok?'ok':'bad');
+        fb.innerHTML=(ok?'<b>Верно.</b> ':'<b>Мимо.</b> ')+esc(q.fb);
+        $('#nextQ').hidden=false;$('#nextQ').focus();
+      });
+    });
+    $('#nextQ').addEventListener('click',()=>{
+      qi++;answered=false;
+      if(qi<S1_QUESTIONS.length)draw();
+      else{
+        const b=speedBonus(idx,(Date.now()-t0)/1000);
+        completeStation(idx,score);
+        track('quest_station',{station:1,score});
+        showInterim(idx,`Вы набрали <b>${score} из 12</b> баллов.${b?` Бонус за скорость: <b>+${b}</b>.`:''} Классы кровопотери, шоковый индекс и формула ожогового шока — фундамент неотложной помощи при гиповолемии.`,'К станции 2 →');
+      }
+    });
+  }
+  draw();
+}
+
+/* ================= Станция 2: Диагноз и дифдиагностика ================= */
+function renderS2(){
+  const idx=1;G.stationIdx=idx;save();
+  const t0=Date.now();
+  let seq=[];
+  let bestTextScore=0;
+  let checked=false;
+  let diffPicked=null;
+  let diffScore=0;
+  let fbText={cls:'',html:''};
+  let fbDiff={cls:'',html:''};
+  const bankShuffled=shuffle(S2_BANK);
+
+  function scoreText(){
+    const goodSeq=seq.filter(id=>S2_ORDER.includes(id));
+    const extraWrong=seq.filter(id=>!S2_ORDER.includes(id)).length;
+    let sc=0;
+    for(let i=0;i<S2_ORDER.length;i++)if(goodSeq[i]===S2_ORDER[i])sc+=3;
+    sc-=extraWrong*2;
+    return Math.max(0,sc);
+  }
+  function draw(){
+    const chips=bankShuffled.map(b=>{
+      const used=seq.includes(b.id);
+      return `<button class="chip ${used?'used':''}" data-id="${b.id}" ${used?'disabled':''}>${esc(b.t)}</button>`;
+    }).join('');
+    const asm=seq.length
+      ?seq.map((id,i)=>{const b=S2_BANK.find(x=>x.id===id);return `<button class="chip" data-rm="${i}"><span class="seq-num">${i+1}</span>${esc(b.t)}</button>`}).join('')
+      :'<div class="empty">Кликайте по блокам ниже — они добавятся сюда по порядку. Клик по строке убирает её.</div>';
+    const diffBtns=S2_DIFF.map(d=>{
+      let cls='';
+      if(diffPicked){
+        if(d.ok)cls='correct';
+        else if(d.id===diffPicked)cls='wrong';
+      }
+      return `<button class="opt ${cls}" data-df="${d.id}" ${diffPicked?'disabled':''}><span class="k">•</span><span>${esc(d.t)}</span></button>`;
+    }).join('');
+    app.innerHTML=stationShell(idx,`
+      <div class="case-box">
+        <b>Клиническая задача:</b> Мужчина 34 лет после ДТП. Кожные покровы бледные, симптом белого пятна 4 секунды, АД 80/50 мм рт.ст., ЧСС 128 в минуту, ЧДД 26, Glasgow 14. Лактат 5,4 ммоль/л, дефицит оснований −8 мэкв/л, гемоглобин 108 г/л. Живот напряжён, свободная жидкость при УЗИ.
+      </div>
+      <p class="lead">Соберите корректную формулировку диагноза и обязательные шаги по КР «Гиповолемический шок у взрослых» (2024) из банка блоков (ровно 4 верных блока, лишние дистракторы штрафуются −2).</p>
+      <div class="subhead">Собранная формулировка</div>
+      <div class="assemble">${asm}</div>
+      <div class="btn-row">
+        <button class="btn small ghost" id="resetBtn">Сбросить</button>
+        <button class="btn small" id="checkBtn">Проверить диагноз</button>
+      </div>
+      <div class="feedback ${fbText.cls}" id="fb">${fbText.html}</div>
+      <div class="subhead">Банк блоков</div>
+      <div class="bank">${chips}</div>
+      <div id="diffBox" ${checked?'':'hidden'}>
+        <div class="subhead">Дифференциальная диагностика: ловушка β-блокаторов (+3 балла)</div>
+        <p style="font-size:15px;color:var(--ink-2);margin-bottom:8px">Мужчина 68 лет постоянно принимает бисопролол по поводу ИБС. Доставлен после падения с высоты: бледен, симптом белого пятна 4 секунды, АД 100/70 мм рт.ст., ЧСС 62 в минуту, шоковый индекс 0,62, лактат 4,2 ммоль/л, живот болезненный. Как интерпретировать показатели и что делать?</p>
+        ${diffBtns}
+        <div class="feedback ${fbDiff.cls}" id="fbDiff">${fbDiff.html}</div>
+        <div class="btn-row"><button class="btn" id="finBtn" ${diffPicked?'':'disabled'}>Завершить станцию</button></div>
+      </div>`);
+    bindHint(idx);
+    app.querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>{seq.push(b.dataset.id);draw()}));
+    app.querySelectorAll('[data-rm]').forEach(b=>b.addEventListener('click',()=>{seq.splice(+b.dataset.rm,1);draw()}));
+    $('#resetBtn').addEventListener('click',()=>{seq=[];draw()});
+    $('#checkBtn').addEventListener('click',()=>{
+      if(seq.length<4){toast('Соберите формулировку минимум из 4 блоков');return}
+      const sc=scoreText();
+      if(sc>bestTextScore)bestTextScore=sc;
+      checked=true;
+      fbText={
+        cls:'show '+(sc>=12?'ok':sc>=6?'info':'bad'),
+        html:sc>=12
+          ?`<b>${sc} из 12 баллов за диагноз.</b> Формулировка диагноза, оценка тяжести кровопотери и неотложная тактика соответствуют КР ФАР 2024. Теперь ответьте на вопрос по дифдиагностике ниже.`
+          :`<b>${sc} из 12 баллов за диагноз</b> (лучший результат: ${bestTextScore}/12). Проверьте расчёт шокового индекса, класс кровопотери по лактату и дефициту оснований, целевое давление до гемостаза и уберите лишние назначения — при пересборке засчитаем лучший результат.`
+      };
+      track('quest_station_part',{station:2,part:'diagnosis',score:sc});
+      draw();
+    });
+    app.querySelectorAll('[data-df]').forEach(b=>b.addEventListener('click',()=>{
+      if(diffPicked)return;
+      const d=S2_DIFF.find(x=>x.id===b.dataset.df);
+      diffPicked=d.id;
+      diffScore=d.ok?3:0;
+      fbDiff={
+        cls:'show '+(d.ok?'ok':'bad'),
+        html:d.ok
+          ?'<b>Верно (+3 балла).</b> Шоковый индекс неинформативен при приёме β-блокаторов, аритмиях и кардиостимуляторе: нормальная ЧСС не исключает гиповолемию. Ориентируются на перфузию кожи, лактат, дефицит оснований и динамику — шок вероятен, нужны активная диагностика источника кровотечения и противошоковая терапия.'
+          :'<b>Мимо (0 баллов).</b> Расчёт шокового индекса неинформативен, когда физиологическая реакция ЧСС на гиповолемию изменена: β-блокаторы, аритмии, нарушения проводимости, кардиостимулятор. «Нормальные» ЧСС и индекс в такой ситуации маскируют кровопотерю — судить нужно по перфузии, лактату и дефициту оснований.'
+      };
+      draw();
+    }));
+    const fin=$('#finBtn');
+    if(fin)fin.addEventListener('click',()=>{
+      const curText=seq.length>=4?scoreText():0;
+      const total=Math.max(bestTextScore,curText)+diffScore;
+      const b=speedBonus(idx,(Date.now()-t0)/1000);
+      completeStation(idx,total);
+      track('quest_station',{station:2,score:total});
+      showInterim(idx,`Итог станции: <b>${total} из 15</b> баллов.${b?` Бонус за скорость: <b>+${b}</b>.`:''} Нормальный гемоглобин при поступлении не исключает кровотечения, а шоковый индекс ломается при β-блокаторах: тяжесть определяют по перфузии, лактату и дефициту оснований.`,'К станции 3 →');
+    });
+  }
+  draw();
+}
+
+/* ================= Станция 3: Каскад гиповолемии ================= */
+function renderS3(){
+  const idx=2;G.stationIdx=idx;save();
+  const t0=Date.now();
+  let slots=[null,null,null,null,null];
+  let bestScore=0;
+  let checked=false;
+  let fbState={cls:'',html:''};
+  const fragsShuffled=shuffle(S3_FRAGS);
+
+  function score(){
+    let sc=0;
+    for(let i=0;i<5;i++){
+      if(slots[i]===S3_ORDER[i])sc+=3;
+      else if(i<2)sc-=3;
+    }
+    return Math.max(0,sc);
+  }
+  function fullText(){
+    return slots.map(id=>{const f=S3_FRAGS.find(x=>x.id===id);return f?f.t:''}).filter(Boolean).join(' ');
+  }
+  function draw(){
+    const fragBtns=fragsShuffled.map(f=>{
+      const used=slots.includes(f.id);
+      return `<button class="frag ${used?'used':''}" data-f="${f.id}" ${used?'disabled':''}><span class="k">↦</span><span>${esc(f.t)}</span></button>`;
+    }).join('');
+    const slotHtml=slots.map((id,i)=>{
+      const f=id?S3_FRAGS.find(x=>x.id===id):null;
+      return `<div class="slot ${f?'filled':''}" data-slot="${i}">
+        <span class="lbl">${S3_LABELS[i]}</span>
+        <span>${f?esc(f.t):'<span style="color:var(--ink-2);font-size:14px">выберите звено ниже</span>'}</span>
+      </div>`;
+    }).join('');
+    app.innerHTML=stationShell(idx,`
+      <p class="lead">Каскад развития гиповолемического шока разделён на 5 звеньев и перемешан. Восстановите последовательность. Ошибка в первых двух позициях штрафуется вдвое.</p>
+      <div class="scheme">${S3_LABELS.map((l,i)=>`${i?'<i>→</i>':''}<span>${l}</span>`).join('')}</div>
+      <div class="slots">${slotHtml}</div>
+      <div class="btn-row">
+        <button class="btn small ghost" id="resetBtn">Сбросить</button>
+        <button class="btn small" id="checkBtn">Проверить цепочку</button>
+      </div>
+      ${fragBtns}
+      <div class="feedback ${fbState.cls}" id="fb">${fbState.html}</div>
+      <div id="storyBox" ${checked?'':'hidden'}>
+        <div class="subhead">Собранная схема каскада гиповолемии</div>
+        <p id="storyText" style="font-size:15.5px;line-height:1.7">${checked?esc(fullText()):''}</p>
+        <div class="btn-row"><button class="btn" id="finBtn">Завершить станцию</button></div>
+      </div>`);
+    bindHint(idx);
+    app.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{
+      const free=slots.indexOf(null);if(free===-1){toast('Все 5 позиций заняты — кликните по слоту, чтобы освободить его');return}
+      slots[free]=b.dataset.f;draw();
+    }));
+    app.querySelectorAll('[data-slot]').forEach(s=>s.addEventListener('click',()=>{
+      const i=+s.dataset.slot;if(slots[i]){slots[i]=null;draw()}
+    }));
+    $('#resetBtn').addEventListener('click',()=>{slots=[null,null,null,null,null];draw()});
+    $('#checkBtn').addEventListener('click',()=>{
+      if(slots.some(x=>!x)){toast('Заполните все пять звеньев патогенеза');return}
+      const sc=score();
+      if(sc>bestScore)bestScore=sc;
+      checked=true;
+      fbState={
+        cls:'show '+(sc>=12?'ok':sc>0?'info':'bad'),
+        html:sc>=12
+          ?`<b>${sc} из 15 баллов.</b> Каскад от потери ОЦК до полиорганной недостаточности выстроен верно.`
+          :`<b>${sc} из 15 баллов</b> (лучший результат: ${bestScore}/15). Переставьте звенья — при завершении засчитаем ваш лучший балл.`
+      };
+      draw();
+    });
+    const fin=$('#finBtn');
+    if(fin)fin.addEventListener('click',()=>{
+      const curSc=slots.every(Boolean)?score():0;
+      const finalSc=Math.max(bestScore,curSc);
+      const b=speedBonus(idx,(Date.now()-t0)/1000);
+      completeStation(idx,finalSc);
+      track('quest_station',{station:3,score:G.scores[idx]});
+      showInterim(idx,`Итог станции: <b>${G.scores[idx]} из 15</b> баллов.${b?` Бонус за скорость: <b>+${b}</b>.`:''} Компенсация маскирует шок: при потере 10% ОЦК давление ещё держится за счёт вазоконстрикции, а диастолическое АД даже растёт — поэтому ориентируются на пульсовое АД, лактат и перфузию.`,'К станции 4 →');
+    });
+  }
+  draw();
+}
+
+/* ================= Станция 4: Ферротерапия ================= */
+function renderS4(){
+  const idx=3;G.stationIdx=idx;save();
+  const t0=Date.now();
+  let chosen=[];
+  let ctrl=null;
+  const stepsShuffled=shuffle(S4_STEPS);
+
+  function draw(){
+    const steps=stepsShuffled.map(s=>`<button class="pick ${chosen.includes(s.id)?'sel':''}" data-s="${s.id}" ${ctrl?'disabled':''}>${esc(s.t)}</button>`).join('');
+    const ctrlBtns=S4_CONTROLS.map(r=>{
+      let cls='';
+      if(ctrl){
+        if(r.ok)cls='correct';
+        else if(r.id===ctrl)cls='wrong';
+      }
+      return `<button class="opt ${cls}" data-r="${r.id}" ${ctrl?'disabled':''}><span class="k">✓</span><span>${esc(r.t)}</span></button>`;
+    }).join('');
+    app.innerHTML=stationShell(idx,`
+      <div class="case-box">
+        <b>Пациент:</b> Мужчина 34 лет, масса 80 кг, политравма после ДТП: АД 80/50 мм рт.ст., ЧСС 128 в минуту, лактат 5,4 ммоль/л, дефицит оснований −8 мэкв/л, кровотечение в брюшную полость продолжается, Glasgow 14.
+      </div>
+      <p class="lead">Соберите доказательную стартовую тактику по КР ФАР 2024: выберите <b>ровно 3 верных шага</b> из 8 и <b>1 алгоритм при сохраняющейся нестабильности</b>. В банке есть частые клинические ошибки.</p>
+      <div class="subhead">Шаги стартовой терапии — выбрано ${chosen.length} из 3</div>
+      <div class="pick-grid">${steps}</div>
+      <div id="rwBox" ${chosen.length===3?'':'hidden'}>
+        <div class="subhead">Тактика при сохраняющейся нестабильности (+6 баллов)</div>
+        ${ctrlBtns}
+      </div>
+      <div class="feedback" id="fb"></div>
+      <div id="simBox" class="sim">
+        <b>📊 Клиническое моделирование:</b> <span id="simTxt"></span>
+      </div>
+      <div class="btn-row"><button class="btn" id="finBtn" hidden>Завершить станцию</button></div>`);
+    bindHint(idx);
+    if(!ctrl){
+      app.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{
+        const id=b.dataset.s;
+        if(chosen.includes(id))chosen=chosen.filter(x=>x!==id);
+        else{
+          if(chosen.length>=3){toast('Выберите ровно 3 шага — снимите лишний кликом');return}
+          chosen.push(id);
+        }
+        draw();
+      }));
+    }
+    if(chosen.length===3&&!ctrl){
+      app.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{
+        ctrl=b.dataset.r;
+        draw();
+      }));
+    }
+    if(ctrl){
+      const okSteps=chosen.filter(id=>S4_STEPS.find(s=>s.id===id).ok).length;
+      const rwOk=S4_CONTROLS.find(r=>r.id===ctrl).ok;
+      const total=okSteps*3+(rwOk?6:0);
+      const pct=Math.round(35+okSteps*17+(rwOk?14:0));
+      const fb=$('#fb');fb.className='feedback show '+(total>=12?'ok':total>=6?'info':'bad');fb.style.display='block';
+      fb.innerHTML=`<b>Схема собрана: ${total} из 15 баллов.</b> Верных шагов: ${okSteps} из 3; тактика при сохраняющейся нестабильности — ${rwOk?'доказательная (протокол массивной трансфузии по ABC, ОЦК и шоковому индексу, соотношение 1:1–2:1 под контролем коагулограммы или ТЭГ)':'ошибочная (ждать коагулограмму и заливать кристаллоиды до 5–6 л)'}.`;
+      $('#simBox').classList.add('show');
+      $('#simTxt').textContent=`При соблюдении стратегии реанимационного контроля повреждений целевые показатели перфузии достигаются примерно у ${pct}% пострадавших: каждая минута отсрочки хирургического гемостаза и транексамовой кислоты ухудшает прогноз — после 3 часов от травмы ТХА уже неэффективна, а выживаемость падает примерно на 10% за каждые 15 минут промедления.`;
+      $('#finBtn').hidden=false;
+      $('#finBtn').addEventListener('click',()=>{
+        const b=speedBonus(idx,(Date.now()-t0)/1000);
+        completeStation(idx,total,'tactics',{steps:chosen,ctrl});
+        track('quest_station',{station:4,score:total});
+        showInterim(idx,`Итог станции: <b>${total} из 15</b> баллов.${b?` Бонус за скорость: <b>+${b}</b>.`:''} Логика старта при кровотечении обратная привычной: сначала остановить источник и не переливать лишнее, а целевое давление до гемостаза — ниже обычного.`,'К станции 5 →');
+      });
+    }
+  }
+  draw();
+}
+
+/* ================= Станция 5: Дежурство: четыре вызова ================= */
+function renderS5(){
+  const idx=4;G.stationIdx=idx;save();
+  const t0=Date.now();
+  let round=0,score=0,finished=false,usedSec=0;
+  const log=[];
+  const roundResults=[];
+  const roundTitles=['Догоспитальный этап при травме живота','Тяжёлая ЧМТ и целевое АД','Ожоги 30%: расчёт инфузии','Тромбопрофилактика после гемостаза'];
+  const disabledOpts=S5_ROUNDS.map(()=>({}));
+  let loggedRound=-1;
+  let lastFb={cls:'',html:''};
+
+  function ensureRoundLogged(){
+    if(round<S5_ROUNDS.length&&loggedRound!==round){
+      const r=S5_ROUNDS[round];
+      log.push({who:'stu',tag:r.who,text:r.stu});
+      loggedRound=round;
+    }
+  }
+
+  function draw(){
+    if(!finished)ensureRoundLogged();
+    const chatHtml=log.map(m=>`<div class="msg ${m.who}">${m.tag?`<span class="who-tag">${esc(m.tag)}</span>`:''}${esc(m.text)}</div>`).join('');
+
+    if(finished){
+      const finalScore=Math.min(18,score);
+      const passed=finalScore>=11;
+      const summaryRows=roundResults.map((rr,i)=>
+        `<tr><td>Раунд ${i+1}: ${esc(rr.title)}</td><td>${rr.fails?`тупиков: ${rr.fails}`:'без тупиков'}</td><td><b>${rr.score} / ${rr.max}</b></td></tr>`
+      ).join('');
+      app.innerHTML=stationShell(idx,`
+        <p class="lead">Все 4 клинических раунда завершены. Просмотрите итоговую историю решений и разбор баллов перед переходом к финальной станции.</p>
+        <div class="chat">
+          <div class="chat-head">🚑 Клинический чат · Все ${S5_ROUNDS.length} раунда завершены</div>
+          <div class="chat-body" id="chatBody">${chatHtml}</div>
+        </div>
+        <div class="feedback ${lastFb.cls}" id="fb">${lastFb.html}</div>
+        <div class="brief-box">
+          <div class="eyebrow" style="margin-bottom:6px">Конечный результат станции 5</div>
+          <p><b>Набрано:</b> ${finalScore} из 18 баллов (проходной ориентир — 11) · <span style="color:${passed?'var(--ok)':'var(--bad)'};font-weight:800">${passed?'ориентир выполнен':'ниже ориентира'}</span></p>
+          <table class="res" style="margin:10px 0 4px">
+            <tr><th>Клинический раунд</th><th>Тупики</th><th>Баллы</th></tr>
+            ${summaryRows}
+          </table>
+        </div>
+        <div class="btn-row"><button class="btn" id="finS5Btn">Завершить станцию →</button></div>`);
+      bindHint(idx);
+      const cb=$('#chatBody');cb.scrollTop=cb.scrollHeight;
+      $('#finS5Btn').addEventListener('click',()=>{
+        const b=speedBonus(idx,usedSec);
+        completeStation(idx,finalScore);
+        track('quest_station',{station:5,score:finalScore});
+        const verdict=passed?'Проходной порог взят — вы удерживаете пермиссивную гипотензию до гемостаза, считаете ожоговый объём от момента травмы и вовремя начинаете тромбопрофилактику.':'Ниже проходного ориентира (11/18): повторите цели АД при травме без ЧМТ и с ЧМТ, формулу ожогового шока 2 мл/кг/% и правила тромбопрофилактики после остановки кровотечения.';
+        showInterim(idx,`Итог станции: <b>${finalScore} из 18</b> баллов (ориентир — 11).${b?` Бонус за скорость: <b>+${b}</b>.`:''} ${verdict}`,'К станции 6 →');
+      });
+      return;
+    }
+
+    const r=S5_ROUNDS[round];
+    app.innerHTML=stationShell(idx,`
+      <p class="lead">Симуляция дежурства: 4 клинических раунда (догоспитальный этап при травме живота, тяжёлая ЧМТ и целевое АД, ожоги 30% и расчёт инфузии, тромбопрофилактика после гемостаза). Опасная ошибка ведёт в тупик и возвращает к выбору.</p>
+      <div class="chat">
+        <div class="chat-head">🚑 Клинический чат · Раунд ${round+1} из ${S5_ROUNDS.length}</div>
+        <div class="chat-body" id="chatBody">${chatHtml}</div>
+      </div>
+      <div id="roundOpts">
+        ${r.opts.map((o,i)=>`<button class="opt" data-o="${i}" ${disabledOpts[round][i]?'disabled style="opacity:.4"':''}><span class="k">${'АБВ'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}
+      </div>
+      <div class="feedback ${lastFb.cls}" id="fb">${lastFb.html}</div>`);
+    bindHint(idx);
+    const cb=$('#chatBody');cb.scrollTop=cb.scrollHeight;
+    app.querySelectorAll('[data-o]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const oi=+btn.dataset.o;
+        const o=r.opts[oi];
+        if(o.fail){
+          disabledOpts[round][oi]=true;
+          log.push({who:'me',text:o.t});
+          log.push({who:'sys',text:o.failMsg});
+          lastFb={cls:'show bad',html:'<b>Опасная ошибка:</b> этот вариант заблокирован — выберите безопасную клиническую тактику.'};
+          draw();return;
+        }
+        const maxR=Math.max(...r.opts.map(x=>x.score));
+        const failCount=Object.keys(disabledOpts[round]).length;
+        log.push({who:'me',text:o.t});
+        score+=o.score;
+        roundResults.push({title:roundTitles[round],score:o.score,max:maxR,fails:failCount});
+        lastFb={
+          cls:'show '+(o.score>=maxR?'ok':'info'),
+          html:o.score>=maxR
+            ?(round+1<S5_ROUNDS.length?'<b>Точная клиническая тактика.</b> Переходим к следующему случаю.':'<b>Точная тактика в финальном раунде.</b> Ниже — конечный результат станции 5.')
+            :(round+1<S5_ROUNDS.length?'<b>Тактика неполная</b> (частичные баллы). Помните целевое АД при травме и ЧМТ, формулу ожогового шока и правила тромбопрофилактики.':'<b>Тактика в финальном раунде неполная</b> (частичные баллы). Ниже — конечный результат станции 5.')
+        };
+        round++;
+        if(round>=S5_ROUNDS.length){
+          finished=true;
+          usedSec=(Date.now()-t0)/1000;
+        }
+        draw();
+      });
+    });
+  }
+  draw();
+}
+
+/* ================= Станция 6: Защита плана ведения ================= */
+function renderS6(){
+  const idx=5;G.stationIdx=idx;save();
+  const t0=Date.now();
+  let memoWarned=false;
+  app.innerHTML=stationShell(idx,`
+    <p class="lead">Финальный этап: оформите и защитите план ведения по КР ФАР «Гиповолемический шок у взрослых» (2024). Четыре поля. Памятка пациенту проверяется автоматически: понятный текст с глаголом действия, не длиннее 25 слов. И терапия (п. 3), и план контроля (п. 4) должны соответствовать выбранному кейсу!</p>
+    <div class="field">
+      <label for="fCase">1. Клинический случай</label>
+      <select id="fCase">${S6_CASES.map(c=>`<option value="${c.id}">${esc(c.t)}</option>`).join('')}</select>
+      <div class="note">Все три кейса рабочие — выберите схему терапии (п. 3) и план контроля (п. 4) строго под выбранный сценарий.</div>
+    </div>
+    <div class="field">
+      <label for="fMemo">2. Памятка пациенту / родителю (1–2 предложения)</label>
+      <textarea id="fMemo" rows="2" maxlength="320" placeholder="Например: Следите за диурезом и повязкой, сообщайте о возобновлении кровотечения и приходите на контроль анализов."></textarea>
+      <div class="note" id="memoNote">Слов: <b id="wc">0</b> / 25 · нужен глагол действия</div>
+    </div>
+    <div class="field">
+      <label for="fTx">3. Оптимальный выбор терапии</label>
+      <select id="fTx">${S6_TXS.map(d=>`<option value="${d.id}">${esc(d.t)}</option>`).join('')}</select>
+    </div>
+    <div class="field">
+      <label for="fCtrl">4. Контроль эффективности, профилактика и вакцинация</label>
+      <select id="fCtrl">${S6_CTRL.map(k=>`<option value="${k.id}">${esc(k.t)}</option>`).join('')}</select>
+    </div>
+    <div class="feedback" id="fb"></div>
+    <div class="btn-row"><button class="btn terra" id="pitchBtn">Защитить план ведения</button></div>`);
+  bindHint(idx);
+  const memo=$('#fMemo'),wc=$('#wc');
+  memo.addEventListener('input',()=>{wc.textContent=memo.value.trim().split(/\s+/).filter(Boolean).length});
+  $('#pitchBtn').addEventListener('click',()=>{
+    const text=memo.value.trim();
+    const words=text.split(/\s+/).filter(Boolean).length;
+    const verb=hasVerb(text);
+    const fb=$('#fb');
+    if(!text||words>25||!verb){
+      if(!memoWarned){
+        memoWarned=true;
+        fb.className='feedback show bad';fb.style.display='block';
+        fb.innerHTML=`<b>Памятка не пройдёт проверку</b> (${!text?'пусто':words>25?'больше 25 слов':'нет глагола действия'}). Первая правка бесплатна — поправьте и защищайте снова.`;
+        $('#memoNote').innerHTML='<span class="err">Проверьте: 1–2 предложения, ≤ 25 слов, есть глагол действия.</span>';
+        return;
+      }
+    }
+    const memoOk=Boolean(text&&words<=25&&verb);
+    const cObj=S6_CASES.find(c=>c.id===$('#fCase').value);
+    const tObj=S6_TXS.find(d=>d.id===$('#fTx').value);
+    const kObj=S6_CTRL.find(k=>k.id===$('#fCtrl').value);
+    const needTxObj=S6_TXS.find(d=>d.id===cObj.needTx);
+    const needCtrlObj=S6_CTRL.find(k=>k.id===cObj.needCtrl);
+    const caseScore=3;
+    const memoScore=memoOk?6:0;
+    const txOk=(tObj.id===cObj.needTx);
+    const txScore=txOk?3:0;
+    const ctrlOk=(kObj.id===cObj.needCtrl);
+    const ctrlScore=ctrlOk?3:0;
+    const total=caseScore+memoScore+txScore+ctrlScore;
+    const b=speedBonus(idx,(Date.now()-t0)/1000);
+    completeStation(idx,total,'brief',{caseText:cObj.t,memo:text||'—',tx:tObj.t,ctrl:kObj.t});
+    track('quest_station',{station:6,score:total});
+    showInterim(idx,`План ведения защищён: <b>${total} из 15</b> баллов.${b?` Бонус за скорость: <b>+${b}</b>.`:''}
+      ${!memoOk?'<br>⚠️ Памятка не прошла автопроверку (нужен глагол действия и объём ≤ 25 слов).':''}
+      ${!txOk?`<br>⚠️ Терапия не соответствует выбранному кейсу: оптимально — <b>${esc(needTxObj.t)}</b>.`:''}
+      ${!ctrlOk?`<br>⚠️ Контроль и профилактика не соответствуют выбранному кейсу: оптимально — <b>${esc(needCtrlObj.t)}</b>.`:''}`,'К финальному экрану →');
+  });
+}
+
+/* ================= Финал ================= */
+function finishGame(byTimer){
+  if(!G||G.done)return;
+  G.done=true;G.screen='final';save();stopTick();
+  $('#reminder').classList.remove('show');
+  const total=totalScore();
+  let verdict,badge,advices=[];
+  if(total>=70){verdict='Допуск к ведению пациентов с гиповолемическим шоком подтверждён';badge='🏅 Мастер реанимационного контроля повреждений'}
+  else if(total>=40){verdict='Условно: доработать слабые разделы';badge=null}
+  else{verdict='Рестарт: повторите КР ФАР «Гиповолемический шок у взрослых» (2024)';badge=null}
+
+  const tips={
+    1:'повторите определение и варианты гиповолемического шока (R57.1), эпидемиологию и летальность, классы кровопотери по ACS, шоковый индекс (ЧСС / систолическое АД, норма 0,5–0,7, при ОМК 1 и более) и формулу ожогового шока 2 мл × масса × площадь (КР ФАР 2024, разд. 1.1–1.6)',
+    2:'разберите оценку тяжести кровопотери по шоковому индексу и его ограничения при β-блокаторах, аритмиях и кардиостимуляторе, а также диагностическую роль лактата и дефицита оснований (КР ФАР 2024, разд. 2.2–2.3)',
+    3:'повторите каскад: снижение ОЦК и венозного возврата → падение сердечного выброса и централизация кровообращения → тканевая гипоперфузия и лактат-ацидоз → рефрактерный ацидоз и полиорганная недостаточность (КР ФАР 2024, разд. 1.2)',
+    4:'сверьте стартовую тактику: хирургический контроль в первые 90 минут, пермиссивная гипотензия 70–80 мм рт.ст., транексамовая кислота 1000 мг + 1000 мг за 8 часов в первые 3 часа, ограничительная инфузия 1 л кристаллоидов за первый час (КР ФАР 2024, разд. 3.1–3.3, 3.6)',
+    5:'отработайте целевое АД при травме без ЧМТ и при тяжёлой ЧМТ (среднее не ниже 80 мм рт.ст.), расчёт ожогового объёма от момента травмы и правила тромбопрофилактики после окончательной остановки кровотечения (КР ФАР 2024, разд. 3.2, 3.3, 5.1)',
+    6:'сверьте критерии адекватности и профилактику: диурез 0,5–1 мл/кг/ч, гематокрит до 45%, натрий 135–150 ммоль/л, протокол массивной трансфузии по ABC и соотношению 1:1–2:1, предикторы летальности (температура ниже 35 °C, лактат выше 4 ммоль/л, ионизированный кальций ниже 1,1 ммоль/л) (КР ФАР 2024, разд. 3.5, 7)'
+  };
+  for(let i=1;i<=6;i++){
+    const sc=G.scores[i-1]||0,mx=STATIONS[i].max;
+    if(sc<mx*0.6){
+      advices.push(`<b>${STATIONS[i].icon} ${STATIONS[i].name}</b> (${sc}/${mx}): ${tips[i]}.`);
+    }
+  }
+  const brief=G.data.brief||{caseText:'—',memo:'—',tx:'—',ctrl:'—'};
+  const usedSec=TOTAL_TIME-Math.max(0,G.remaining);
+
+  let lb=[];try{lb=JSON.parse(localStorage.getItem(SAVE_KEY+'_lb')||'[]')}catch(e){}
+  const entry={name:G.name,score:total,time:usedSec,date:new Date().toISOString().slice(0,10)};
+  lb.push(entry);lb.sort((a,b)=>b.score-a.score||a.time-b.time);lb=lb.slice(0,10);
+  try{localStorage.setItem(SAVE_KEY+'_lb',JSON.stringify(lb))}catch(e){}
+  track('quest_finish',{score:total,verdict});
+
+  const rows=[1,2,3,4,5,6].map(i=>
+    `<tr><td>${STATIONS[i].icon} ${STATIONS[i].name}</td><td>${STATIONS[i].skill}</td><td>${G.scores[i-1]||0} / ${STATIONS[i].max}</td></tr>`
+  ).join('');
+
+  app.innerHTML=`<div class="card">
+    <div class="eyebrow">Финальный экран${byTimer?' · время вышло':''}</div>
+    <h1 style="font-size:clamp(24px,5vw,34px)">${byTimer?'⏱ Время вышло — вердикт по накопленным баллам':'📋 Вердикт зачётной комиссии'}</h1>
+    <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:8px 0">
+      <div class="total-big">${total}</div>
+      <div style="color:var(--ink-2);font-weight:700">из 100 баллов · ${fmtTime(usedSec)}</div>
+    </div>
+    <div class="verdict" style="color:${total>=70?'var(--ok)':total>=40?'var(--terra)':'var(--bad)'}">${verdict}</div>
+    ${badge?`<div class="badge">${badge}</div>`:''}
+    <div class="brief-box">
+      <div class="eyebrow" style="margin-bottom:6px">Ваш план ведения</div>
+      <p><b>Кейс:</b> ${esc(brief.caseText)}</p>
+      <p><b>Памятка семье:</b> ${esc(brief.memo)}</p>
+      <p><b>Выбор терапии:</b> ${esc(brief.tx)}</p>
+      <p><b>Контроль и профилактика:</b> ${esc(brief.ctrl)}</p>
+    </div>
+    <table class="res">
+      <tr><th>Станция</th><th>Навык</th><th>Баллы</th></tr>
+      ${rows}
+      <tr><td>⚡ Бонусы и подсказки</td><td>Скорость / подсказки</td><td>+${G.bonus} / −${G.penalty}</td></tr>
+    </table>
+    ${advices.length?`<div class="subhead">Персональные рекомендации</div>${advices.map(a=>`<div class="advice">${a}</div>`).join('')}`:'<div class="feedback ok show" style="display:block"><b>Сильная клиническая подготовка:</b> слабых разделов не выявлено — вы уверенно ориентируетесь в КР ФАР «Гиповолемический шок у взрослых» (2024).</div>'}
+    <div class="btn-row">
+      <button class="btn" id="copyBtn">📄 Скопировать результат</button>
+      <button class="btn ghost" id="lbBtn">🏆 Лидерборд</button>
+      <button class="btn ghost" id="againBtn">🔁 Играть снова</button>
+    </div>
+  </div>`;
+  updateHud();
+  $('#copyBtn').addEventListener('click',()=>{
+    const weak=advices.length?`слабые разделы: ${advices.length}`:'без слабых разделов';
+    const line=`${G.name} — ${total}/100 — «${verdict}» — ${fmtTime(usedSec)} — ${weak}`;
+    const done=()=>toast('Результат скопирован — передайте строку преподавателю');
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(line).then(done).catch(()=>{fallbackCopy(line);done()})}
+    else{fallbackCopy(line);done()}
+  });
+  function fallbackCopy(t){
+    const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy')}catch(e){}
+    ta.remove();
+  }
+  $('#lbBtn').addEventListener('click',showLeaderboard);
+  $('#againBtn').addEventListener('click',()=>{clearSave();renderStart()});
+}
+
+function showLeaderboard(){
+  let lb=[];try{lb=JSON.parse(localStorage.getItem(SAVE_KEY+'_lb')||'[]')}catch(e){}
+  const cur=G&&G.done?{name:G.name,score:totalScore()}:null;
+  $('#modalBody').innerHTML=`<h2 style="margin-bottom:8px">🏆 Локальный лидерборд</h2>
+    <p style="color:var(--ink-2);font-size:14px;margin-bottom:12px">Топ-10 в этом браузере. Для общей ведомости преподавателя используйте кнопку «Скопировать результат».</p>
+    ${lb.length?lb.map((e,i)=>`<div class="lb-row ${cur&&e.name===cur.name&&e.score===cur.score&&i===lb.findIndex(x=>x.name===cur.name&&x.score===cur.score)?'you':''}">
+      <span>${i+1}. ${esc(e.name)}</span><span><b>${e.score}</b> · ${fmtTime(e.time)}</span></div>`).join('')
+      :'<p>Пока пусто — станьте первым.</p>'}
+    <div class="btn-row"><button class="btn small ghost" id="closeModal">Закрыть</button></div>`;
+  $('#modal').classList.add('open');
+  $('#closeModal').addEventListener('click',()=>$('#modal').classList.remove('open'));
+}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')});
+
+/* ================= Маршрутизатор ================= */
+function renderStation(i){
+  G.screen='s'+i;updateHud();
+  [renderS1,renderS2,renderS3,renderS4,renderS5,renderS6][i]();
+}
+renderStart();
+</script>
+</body>
+</html>
